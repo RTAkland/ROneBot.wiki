@@ -1,4 +1,4 @@
-欢迎使用ROB！ 这是一个Kotlin的OneBot11 SDK开发框架
+欢迎使用ROB！ 这是一个Kotlin的OneBot11 SDK开发框架并且支持多实例!
 
 # 注意事项
 
