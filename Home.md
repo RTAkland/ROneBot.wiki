@@ -4,5 +4,35 @@
 
 1. ROB不是一个OneBot实现, 他的作用是连接到OneBot实现, 然后处理OneBot实现下发的消息。
 2. ROB深度依赖于`Kotlinx.Coroutines`(Kotlin协程)所以只能在Kotlin中使用, 不能再Java中使用。
+3. ROB是一个JVM平台的SDK不是KMP平台的SDK
 
+# 快速开始
 
+## 添加Maven仓库
+
+```kotlin
+repositories {
+    maven("https://repo.maven.rtast.cn/releases/")
+}
+```
+
+## 添加依赖
+
+```kotlin
+dependencies {
+    // 这里的版本替换成最新版本
+    implementation("cn.rtast:ronebot-onebot-v11:${version}")
+}
+```
+
+# 最小实例
+
+```kotlin
+fun main() {
+    ROneBotFactory.createClient("ws://127.0.0.1:6666", "1145141919810", object : OneBotListener {
+        override suspend fun onGroupMessage(message: GroupMessage, json: String) {
+            println(message.rawMessage)
+        }
+    })
+}
+```
