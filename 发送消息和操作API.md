@@ -1,0 +1,60 @@
+# 发送消息
+
+> 在开始之前我已经假设你已经看完了`构造消息`这一章节, 如果你还没看可以点[这里](https://github.com/RTAkland/ROneBot/wiki/%E6%9E%84%E9%80%A0%E6%B6%88%E6%81%AF)来阅读
+
+发送消息需要使用`action`对象来进行操作, 现在任何的事件中都会存在一个`action`字段来获取当前Bot实例的`API操作器`
+
+# 获取action
+现在先从一个`GroupMessage`对象中获取一个`action`对象
+
+```kotlin
+fun main() {
+    val message: GroupMessage = ...
+    val action = message.action
+}
+``` 
+
+这里的action变量就是这个消息所属的Bot实例的API操作器
+
+# 发送消息
+
+```kotlin
+fun main() {
+    val message: GroupMessage = ...
+    val action = message.action
+    action.sendGroupMessage(114514L, messageChain { 
+        text("测试消息")
+    })
+}
+```
+
+这里向群号为`114514`的群聊中发送了一条纯文本消息: `测试消息`
+
+
+# 其他API操作
+
+还是一样先获取action对象， 然后进行API调用
+
+```kotlin
+val login = action.getLoginInfo()
+```
+
+这里获取到Bot的登录信息: Bot昵称和QQ号
+
+## 异步操作
+
+大部分的有返回值的API都添加了一个以`Async`结尾的函数用于异步操作
+
+# 调用没有定义的API
+
+```kotlin
+// 这里以同步的方式调用API有返回值, 返回值是OneBot实现返回的json数据
+val apiResult: String = message.action.callApi(
+    "some_api_that_has_not_contain_in_action", mapOf("key" to "value"))
+// 这里是异步调用无返回值
+val apiAsyncResult: Unit = message.action.callApiAsync(
+"some_api_that_has_not_contain_in_action", mapOf("key" to "value"))
+```
+
+
+
