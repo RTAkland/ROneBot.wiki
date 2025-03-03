@@ -5,6 +5,7 @@
 1. ROB不是一个OneBot实现, 他的作用是连接到OneBot实现, 然后处理OneBot实现下发的消息。
 2. ROB深度依赖于`Kotlinx.Coroutines`(Kotlin协程)所以只能在Kotlin中使用, 不能在Java中使用。
 3. ROB是一个JVM平台的SDK不是KMP平台的SDK
+4. ROB所需的最低JDK版本为`11`
 
 # 快速开始
 
