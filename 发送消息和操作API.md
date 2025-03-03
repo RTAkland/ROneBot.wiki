@@ -12,7 +12,7 @@ fun main() {
     val message: GroupMessage = ...
     val action = message.action
 }
-``` 
+```
 
 这里的action变量就是这个消息所属的Bot实例的API操作器
 
@@ -56,5 +56,8 @@ val apiAsyncResult: Unit = message.action.callApiAsync(
 "some_api_that_has_not_contain_in_action", mapOf("key" to "value"))
 ```
 
+# 撤回消息
+
+撤回消息只需要使用action.revokeMessage(...) 这里传入消息ID即可撤回消息, 撤回自己的消息就传入自己发送的消息ID，撤回别人的消息就撤回别人的消息ID
 
 
