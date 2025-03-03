@@ -9,6 +9,12 @@ suspend fun main() {
             println(bot.action.getLoginInfo())
         }
     }, 1.seconds, 10.seconds)
+    // 或者下面这种方式,  两种方式都一样
+    ROneBotFactory.globalScheduler.scheduleTask(1.seconds, 1.seconds) {
+        it.forEach { bot ->
+            println(bot.action.getLoginInfo())
+        }
+    }
 }
 ```
 
@@ -22,5 +28,9 @@ suspend fun main() {
     instance1.scheduler.scheduleTask({
         println(it.action.getLoginInfo())
     }, 1.seconds, 10.seconds)
+    // 或者下面这种方式,  两种方式都一样
+    instance1.scheduler.scheduleTask(1.seconds, 1.seconds) {
+        println(it.action.getLoginInfo())
+    }
 }
 ```
