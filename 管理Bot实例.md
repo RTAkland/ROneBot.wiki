@@ -46,3 +46,14 @@ suspend fun main() {
 ```
 
 启用所有的Bot实例只需要将`enableBotInstance()`替换为`enableAllBots()`
+
+# 通过Action对象获取Bot实例
+
+```kotlin
+suspend fun main() {
+    val instance1 = ROneBotFactory.createClient(...)
+    instance1.onEvent<GroupMessageEvent> {
+        println(ROneBotFactory.botManager.getBotInstanceByAction(it.action))
+    }
+}
+```
