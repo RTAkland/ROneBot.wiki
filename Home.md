@@ -42,4 +42,4 @@ fun main() {
 
 [点击这里加群](https://qm.qq.com/q/KrmU7AjzuC)
 
-![qrcode_1741080857876](https://github.com/user-attachments/assets/eabd622e-f38d-4541-9e27-7d9623a97805)
+<img src="https://github.com/user-attachments/assets/eabd622e-f38d-4541-9e27-7d9623a97805" width="200">
