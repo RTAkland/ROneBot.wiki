@@ -30,6 +30,20 @@ fun main() {
 
 这里向群号为`114514`的群聊中发送了一条纯文本消息: `测试消息`
 
+还可以更方便的从消息对象中直接发送消息就像下面这样
+
+```kotlin
+suspend fun main() {
+    val instance1 = ROneBotFactory.createClient(...)
+    instance1.onEvent<GroupMessageEvent> { 
+        it.message.sendMessage("这是一段纯文本")
+        it.message.sendMessage(Text("这是一个消息段纯文本"))
+        it.message.sendMessage(messageChain { 
+            text("这是一段消息链纯文本")
+        })
+    }
+}
+```
 
 # 其他API操作
 
