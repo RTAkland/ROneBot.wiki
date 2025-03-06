@@ -10,7 +10,7 @@ suspend fun main() {
         }
     }, 1.seconds, 10.seconds)
     // 或者下面这种方式,  两种方式都一样
-    ROneBotFactory.globalScheduler.scheduleTask(1.seconds, 1.seconds) {
+    OneBotFactory.globalScheduler.scheduleTask(1.seconds, 1.seconds) {
         it.forEach { bot ->
             println(bot.action.getLoginInfo())
         }
