@@ -34,7 +34,7 @@ fun main() {
 
 ```kotlin
 suspend fun main() {
-    val instance1 = ROneBotFactory.createClient(...)
+    val instance1 = OneBotFactory.createClient(...)
     instance1.onEvent<GroupMessageEvent> { 
         it.message.sendMessage("这是一段纯文本")
         it.message.sendMessage(Text("这是一个消息段纯文本"))
