@@ -30,7 +30,7 @@ dependencies {
 
 ```kotlin
 fun main() {
-    ROneBotFactory.createClient("ws://127.0.0.1:6666", "1145141919810", object : OneBotListener {
+    OneBotFactory.createClient("ws://127.0.0.1:6666", "1145141919810", object : OneBotListener {
         override suspend fun onGroupMessage(message: GroupMessage, json: String) {
             println(message.rawMessage)
         }
