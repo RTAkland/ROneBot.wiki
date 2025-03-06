@@ -4,7 +4,7 @@
 
 ```kotlin
 suspend fun main() {
-    ROneBotFactory.globalScheduler.scheduleTask({
+    OneBotFactory.globalScheduler.scheduleTask({
         it.forEach { bot ->
             println(bot.action.getLoginInfo())
         }
@@ -24,7 +24,7 @@ suspend fun main() {
 
 ```kotlin
 suspend fun main() {
-    val instance1 = ROneBotFactory.createClient(...)
+    val instance1 = OneBotFactory.createClient(...)
     instance1.scheduler.scheduleTask({
         println(it.action.getLoginInfo())
     }, 1.seconds, 10.seconds)
